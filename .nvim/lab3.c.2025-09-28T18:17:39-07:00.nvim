@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <string.h>
+
+__ssize_t getline(char **lineptr, size_t *n, FILE *stream);
+
+int main() {
+
+  char *lineptr = NULL;
+  size_t len = 0;
+
+  getline(&lineptr, &len, stdin);
+
+  printf("%s", lineptr);
+
+  return 0;
+}

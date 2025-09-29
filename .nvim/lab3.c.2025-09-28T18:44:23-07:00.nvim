@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <string.h>
+
+__ssize_t getline(char **lineptr, size_t *n, FILE *stream);
+
+int main() {
+
+  char *print = "print\n";
+
+  while (1) {
+    char *lineptr = NULL;
+    size_t len = 0;
+
+    getline(&lineptr, &len, stdin);
+
+    printf("%d\n", strcmp(lineptr, print));
+
+    if (strcmp(lineptr, print) == 0) {
+      printf("%s", lineptr);
+    }
+  }
+  return 0;
+}
